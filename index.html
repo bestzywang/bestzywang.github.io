@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Zhi-Yong Wang, Assistant Professor at Zhejiang University: robust signal processing, low-rank recovery and trustworthy distributed learning.">
+<title>Zhi-Yong Wang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; a profile band with a rank-one matrix motif, then research themes, then a filterable publication record. */
+html{color-scheme:light}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+:root{
+  --bg:#f5f7f8;
+  --surface:#ffffff;
+  --ink:#14202a;
+  --muted:#56656f;
+  --rule:#d9e1e5;
+  --accent:#0b5d73;      /* deep ocean teal */
+  --accent-soft:#dcebef;
+  --outlier:#c2410c;
+  --font-display:"Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e161b; --surface:#152129; --ink:#e4ecef; --muted:#97a8b1; --rule:#26353e;
+    --accent:#5fb8cf; --accent-soft:#1a3440; --outlier:#f08a4b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e161b; --surface:#152129; --ink:#e4ecef; --muted:#97a8b1; --rule:#26353e;
+  --accent:#5fb8cf; --accent-soft:#1a3440; --outlier:#f08a4b; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:var(--font-body); font-size:16px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:3px}
+
+.wrap{
+  max-width:960px; margin:0 auto;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* top nav */
+nav.top{border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex; flex-wrap:wrap; gap:6px 22px; align-items:center; padding-block:14px}
+nav.top .brand{font-family:var(--font-display); font-size:1.15rem; font-weight:600; color:var(--ink); text-decoration:none; margin-right:auto}
+nav.top a.nl{font-size:.88rem; color:var(--muted); text-decoration:none}
+nav.top a.nl:hover{color:var(--accent)}
+
+/* profile */
+header.profile .wrap{
+  display:grid; grid-template-columns:minmax(0,1fr) 260px; gap:40px; align-items:center;
+  padding-block:56px 48px;
+}
+.eyebrow{font-family:var(--font-mono); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin:0 0 10px}
+h1{font-family:var(--font-display); font-weight:500; font-size:clamp(2.3rem, 5vw, 3.3rem); line-height:1.08; margin:0 0 6px; text-wrap:balance}
+.who{display:flex; align-items:center; gap:20px; margin-bottom:6px}
+.photo{width:112px; height:112px; border-radius:50%; object-fit:cover; object-position:50% 30%; border:1px solid var(--rule); flex:none}
+.who h1{margin:0}
+.role{font-size:1.05rem; color:var(--ink); margin:0 0 4px}
+.affil{color:var(--muted); margin:0 0 20px; font-size:.95rem}
+.bio{max-width:62ch; margin:0 0 22px}
+.links{display:flex; flex-wrap:wrap; gap:10px}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; padding:7px 14px;
+  border:1px solid var(--rule); border-radius:999px; background:var(--surface);
+  color:var(--ink); text-decoration:none; font-size:.88rem; cursor:pointer; font-family:inherit;
+}
+.btn:hover{border-color:var(--accent); color:var(--accent)}
+.email{font-family:var(--font-mono); font-size:.85rem}
+
+figure.motif{margin:0}
+figure.motif svg{width:100%; height:auto; display:block}
+figure.motif figcaption{font-family:var(--font-mono); font-size:.72rem; color:var(--muted); margin-top:10px; line-height:1.5}
+.legend{display:inline-flex; align-items:center; gap:5px; margin-right:10px; white-space:nowrap}
+.sw{width:9px; height:9px; display:inline-block; border-radius:2px}
+
+/* sections */
+section{padding-block:44px; border-top:1px solid var(--rule)}
+h2{font-family:var(--font-display); font-weight:500; font-size:1.75rem; margin:0 0 22px; text-wrap:balance}
+h3{font-size:1rem; font-weight:600; margin:0 0 6px}
+
+/* themes */
+.themes{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:28px 40px}
+.theme p{margin:0; color:var(--muted); font-size:.95rem}
+.theme .kw{font-family:var(--font-mono); font-size:.74rem; color:var(--accent); margin-top:8px; display:block}
+
+/* timeline */
+.cv{display:grid; grid-template-columns:120px minmax(0,1fr); gap:12px 24px; margin:0}
+.cv dt{font-family:var(--font-mono); font-size:.85rem; color:var(--muted); font-variant-numeric:tabular-nums; padding-top:2px}
+.cv dd{margin:0}
+.cv dd span{display:block; color:var(--muted); font-size:.92rem}
+
+/* publications */
+.pub-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 20px; margin-bottom:14px}
+.pub-head h2{margin:0}
+.count{font-family:var(--font-mono); font-size:.8rem; color:var(--muted)}
+.filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px}
+.chip{
+  font-family:var(--font-body); font-size:.84rem; padding:5px 12px; border-radius:999px;
+  border:1px solid var(--rule); background:transparent; color:var(--ink); cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:var(--bg)}
+.chip:hover:not([aria-pressed="true"]){border-color:var(--accent)}
+
+.year{font-family:var(--font-mono); font-size:.8rem; color:var(--muted); letter-spacing:.06em; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--rule)}
+.year:first-child{margin-top:0}
+ol.pubs{list-style:none; margin:0; padding:0; display:grid; gap:18px}
+.pub{display:grid; grid-template-columns:70px minmax(0,1fr); gap:14px}
+.venue-tag{
+  font-family:var(--font-mono); font-size:.7rem; font-weight:500; text-align:center;
+  padding:3px 4px; border-radius:4px; background:var(--accent-soft); color:var(--accent);
+  align-self:start; margin-top:3px; letter-spacing:.02em;
+}
+.venue-tag.conf{background:transparent; border:1px solid var(--rule); color:var(--muted)}
+.pub .t{font-weight:600; line-height:1.4; display:block}
+.pub .a{font-size:.92rem; color:var(--muted); display:block}
+.pub .a b{color:var(--ink); font-weight:600}
+.pub .v{font-size:.92rem; display:block}
+.pub .v i{font-style:italic}
+.pub .l{display:flex; flex-wrap:wrap; gap:4px 14px; font-family:var(--font-mono); font-size:.76rem; margin-top:3px}
+.badge{font-family:var(--font-mono); font-size:.7rem; color:var(--outlier); border:1px solid currentColor; border-radius:3px; padding:0 5px; margin-left:6px; vertical-align:2px; font-weight:400}
+.empty{color:var(--muted)}
+
+footer{border-top:1px solid var(--rule)}
+footer .wrap{padding-block:26px 40px; font-size:.82rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:space-between}
+
+@media (max-width: 760px){
+  .photo{width:84px; height:84px}
+  header.profile .wrap{grid-template-columns:minmax(0,1fr); padding-block:36px 32px; gap:28px}
+  figure.motif{max-width:300px}
+  .themes{grid-template-columns:minmax(0,1fr)}
+  .cv{grid-template-columns:minmax(0,1fr); gap:2px}
+  .cv dd{margin-bottom:12px}
+  .pub{grid-template-columns:minmax(0,1fr); gap:4px}
+  .venue-tag{justify-self:start}
+}
+@media (prefers-reduced-motion: no-preference){
+  .cell{transition:opacity .4s ease}
+}
+</style>
+
+</head>
+<body>
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">Zhi-Yong Wang</a>
+    <a class="nl" href="#research">Research</a>
+    <a class="nl" href="#publications">Publications</a>
+    <a class="nl" href="#experience">Education</a>
+    <a class="nl" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="profile" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Signal processing · Robust learning · Optimization</p>
+      <div class="who"><img class="photo" src="images/zhiyong-wang.jpg" alt="Portrait of Zhi-Yong Wang" width="112" height="112"><h1>Zhi-Yong Wang</h1></div>
+      <p class="role">Assistant Professor, Ocean College, Zhejiang University</p>
+      <p class="affil">State Key Laboratory of Ocean Sensing, Hangzhou, China</p>
+      <p class="bio">I work on robust signal processing and trustworthy learning. Much of my research asks how to recover structure (a low-rank matrix, a sparse signal, a shared model) when part of the data is missing, corrupted by outliers, or sent by adversarial participants. I design loss functions and regularizers with closed-form proximal operators, and turn them into algorithms with convergence and robustness guarantees for matrix and tensor completion, Byzantine-robust federated learning, radar, and wireless communications.</p>
+      <div class="links">
+        <a class="btn" href="https://scholar.google.com/citations?user=zNAy9wQAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="btn" href="https://github.com/bestzywang" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn" id="copy-email" type="button"><span class="email">zhiyong.wang@zju.edu.cn</span><span id="copy-label">Copy</span></button>
+      </div>
+    </div>
+    <figure class="motif" aria-label="Illustration of a rank-one matrix with missing entries and outliers">
+      <svg id="matrix" viewBox="0 0 260 260" role="img"></svg>
+      <figcaption>
+        <span class="legend"><span class="sw" style="background:var(--accent)"></span>observed</span>
+        <span class="legend"><span class="sw" style="border:1px dashed var(--muted)"></span>missing</span>
+        <span class="legend"><span class="sw" style="background:var(--outlier)"></span>outlier</span><br>
+        M = u v<sup>T</sup> + S, observed on Ω
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section id="research">
+    <div class="wrap">
+      <h2>Research</h2>
+      <div class="themes">
+        <div class="theme">
+          <h3>Robust low-rank matrix and tensor recovery</h3>
+          <p>Matrix and tensor completion, robust PCA and multi-matrix completion when observations are incomplete and contaminated by impulsive noise. Rank-one pursuit that needs no rank information, and M-estimators that leave clean entries unweighted.</p>
+          <span class="kw">half-quadratic · Welsch / truncated-quadratic · rank-one · TPAMI · TSP · TNNLS</span>
+        </div>
+        <div class="theme">
+          <h3>Sparsity-inducing regularizers</h3>
+          <p>A unified way to generate nonconvex regularizers that are sparse, nearly unbiased and continuous, with closed-form proximity operators. Applied to rank surrogates, sparse outliers and robust compressed sensing.</p>
+          <span class="kw">proximity operator · Moreau envelope · weak convexity · ADMM</span>
+        </div>
+        <div class="theme">
+          <h3>Trustworthy distributed and federated learning</h3>
+          <p>Aggregation rules that tolerate Byzantine workers under heterogeneous data, with breakdown point 0.5 and order-optimal training error, plus compression with error feedback for communication efficiency.</p>
+          <span class="kw">Byzantine robustness · gradient clipping · COCO · error feedback · TCYB · TMC</span>
+        </div>
+        <div class="theme">
+          <h3>Applications in sensing, communications and LLMs</h3>
+          <p>Sub-Nyquist MIMO radar, OFDM-DCSK and OTFS-DCSK receivers, 3-D AOA localization, active noise control in α-stable noise, and adaptive-rank parameter-efficient fine-tuning of large language models.</p>
+          <span class="kw">MIMO radar · DCSK · OTFS · localization · PEFT (EMNLP)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="publications">
+    <div class="wrap">
+      <div class="pub-head">
+        <h2>Selected Publications</h2>
+        <span class="count" id="count"></span>
+      </div>
+      <div class="filters" role="group" aria-label="Filter publications by topic">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-f="first" aria-pressed="false">First author</button>
+        <button class="chip" type="button" data-f="lowrank" aria-pressed="false">Low-rank recovery</button>
+        <button class="chip" type="button" data-f="sparse" aria-pressed="false">Sparse recovery</button>
+        <button class="chip" type="button" data-f="fl" aria-pressed="false">Distributed learning</button>
+        <button class="chip" type="button" data-f="app" aria-pressed="false">Radar &amp; communications</button>
+      </div>
+      <div id="pub-list"></div>
+      <p class="empty" id="empty" hidden>No papers match this filter.</p>
+    </div>
+  </section>
+  <section id="experience">
+    <div class="wrap">
+      <h2>Education &amp; Experience</h2>
+      <dl class="cv">
+        <dt>Present</dt>
+        <dd>Assistant Professor<span>Ocean College, Zhejiang University, Hangzhou, China</span></dd>
+        <dt>2025 – 2026</dt>
+        <dd>Postdoctoral Researcher<span>Department of Information and Communications Engineering, Aalto University, Espoo, Finland (with Prof. Stefan Werner)</span></dd>
+        <dt>2023 – 2025</dt>
+        <dd>Postdoctoral Fellow<span>Departments of Electrical Engineering and Computer Science, City University of Hong Kong</span></dd>
+        <dt>2020 – 2023</dt>
+        <dd>Ph.D. in Electrical Engineering<span>City University of Hong Kong (advisors: Prof. Hing Cheung So and Prof. Abdelhak M. Zoubir)</span></dd>
+        <dt>2017 – 2020</dt>
+        <dd>M.S. in Mechanical Engineering<span>Xi'an Jiaotong University, Xi'an, China</span></dd>
+        <dt>2013 – 2017</dt>
+        <dd>B.S. in Mechanical Engineering<span>Zhengzhou University, Zhengzhou, China</span></dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <span>Zhi-Yong Wang · Ocean College, Zhejiang University, Hangzhou 310000, China · zhiyong.wang@zju.edu.cn</span>
+    <span>Updated November 2026</span>
+  </div>
+</footer>
+
+<script>
+const ME = "Z.-Y. Wang";
+// type: j = journal, c = conference, s = submitted
+const PUBS = [
+  {y:2026,type:"j",tag:"JSAC",t:"Byzantine-Robust and Communication-Efficient Distributed Learning via Convex Combination and Error Feedback",
+   a:"Z.-Y. Wang, S. Werner, H. N. Sheng, H. C. So, Y. Zhang",v:"<i>IEEE Journal on Selected Areas in Communications</i>, to appear, 2026",topics:["fl"],badge:"Accepted"},
+  {y:2026,type:"j",tag:"TMC",t:"Enhanced Byzantine-Robust Federated Learning via Truncated-Quadratic Loss for Heterogeneous Data",
+   a:"Z.-Y. Wang, H. N. Sheng, S. Werner, H. C. So, L. Song, W. Xu",v:"<i>IEEE Transactions on Mobile Computing</i>, 2026, early access",doi:"10.1109/TMC.2026.3737601",topics:["fl"]},
+  {y:2026,type:"j",tag:"TPAMI",t:"Multi-Matrix Completion: A Novel Framework for Structurally Missing Elements",
+   a:"H. N. Sheng, Z.-Y. Wang, H. C. So, A. M. Zoubir",v:"<i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i>, vol. 48, no. 2, pp. 1626+, Feb. 2026",doi:"10.1109/TPAMI.2025.3616607",topics:["lowrank"]},
+  {y:2026,type:"j",tag:"TSP",t:"Unified Implicit Sparsity-Inducing Regularizers for Robust Sparse Signal Recovery",
+   a:"K. Hu, Z.-Y. Wang, H. C. So",v:"<i>IEEE Transactions on Signal Processing</i>, vol. 74, pp. 1586+, 2026",doi:"10.1109/TSP.2026.3684761",topics:["sparse"]},
+  {y:2026,type:"j",tag:"TCSVT",t:"Robust Federated Learning Under Heterogeneity via Rank-One and Column-Sparsity Model",
+   a:"Z.-Y. Wang, H. N. Sheng, H. C. So, J. Sun, L. Song, W. Xu",v:"<i>IEEE Transactions on Circuits and Systems for Video Technology</i>, vol. 36, no. 5, pp. 7307+, May 2026",doi:"10.1109/TCSVT.2025.3645323",topics:["fl","lowrank"]},
+  {y:2026,type:"j",tag:"TCYB",t:"Order-Optimal Byzantine-Robust Learning Under Heterogeneity via Fair Gradient Clipping",
+   a:"Z.-Y. Wang, H. N. Sheng, Q. Yang, H. C. So",v:"<i>IEEE Transactions on Cybernetics</i>, vol. 56, no. 3, pp. 1503+, Mar. 2026",doi:"10.1109/TCYB.2025.3628486",topics:["fl"]},
+  {y:2026,type:"j",tag:"TWC",t:"Reliable ADMM-Based Signal Detection for OTFS-DCSK Under High-Mobility Scenarios",
+   a:"Z. Liu, Z.-Y. Wang, H. C. So, Z. Chen, L. Zhang, T.-T. Chan",v:"<i>IEEE Transactions on Wireless Communications</i>, vol. 25, pp. 3991+, 2026",doi:"10.1109/TWC.2025.3607429",topics:["app"]},
+
+  {y:2025,type:"c",tag:"EMNLP",t:"AROMA: Autonomous Rank-One Matrix Adaptation",
+   a:"H. N. Sheng, Z.-Y. Wang, H. C. So, M. Yang",v:"<i>Proc. Conference on Empirical Methods in Natural Language Processing (EMNLP)</i>, pp. 3443–3459, 2025",code:"https://github.com/ShuDun23/AROMA",topics:["lowrank"]},
+  {y:2025,type:"j",tag:"TNNLS",t:"Robust Rank-One Matrix Completion via Explicit Regularizer",
+   a:"H. N. Sheng, Z.-Y. Wang, H. C. So",v:"<i>IEEE Transactions on Neural Networks and Learning Systems</i>, vol. 36, no. 10, pp. 19092+, Oct. 2025",doi:"10.1109/TNNLS.2025.3571594",code:"https://github.com/ShuDun23/t-Welsch-and-RAR1MC",topics:["lowrank"]},
+  {y:2025,type:"j",tag:"TAES",t:"Hybrid Ordinary-Welsch Function-Based Robust Matrix Completion for MIMO Radar",
+   a:"H. N. Sheng, Z.-Y. Wang, Z. Liu, H. C. So",v:"<i>IEEE Transactions on Aerospace and Electronic Systems</i>, vol. 61, no. 2, 2025",doi:"10.1109/TAES.2024.3494766",topics:["lowrank","app"]},
+  {y:2025,type:"j",tag:"SP",t:"Robust Low-Rank Matrix Completion via Sparsity-Inducing Regularizer",
+   a:"Z.-Y. Wang, H. C. So, A. M. Zoubir",v:"<i>Signal Processing</i>, vol. 226, art. 109666, 2025",doi:"10.1016/j.sigpro.2024.109666",code:"https://github.com/bestzywang/RMC-NNSR",topics:["lowrank","sparse"]},
+
+  {y:2024,type:"j",tag:"TSP",t:"Low-Rank Tensor Completion via Novel Sparsity-Inducing Regularizers",
+   a:"Z.-Y. Wang, H. C. So, A. M. Zoubir",v:"<i>IEEE Transactions on Signal Processing</i>, vol. 72, pp. 3519+, 2024",doi:"10.1109/TSP.2024.3424272",topics:["lowrank","sparse"]},
+  {y:2024,type:"j",tag:"TSP",t:"Robust 3-D AOA Localization Based on Maximum Correntropy Criterion With Variable Center",
+   a:"K. Hu, W. Xiong, Z.-Y. Wang, H. C. So, C.-S. Leung",v:"<i>IEEE Transactions on Signal Processing</i>, vol. 72, pp. 5021+, 2024",doi:"10.1109/TSP.2024.3486817",topics:["app"]},
+  {y:2024,type:"j",tag:"JSC",t:"Non-negative Sparse Recovery via Momentum-Boosted Adaptive Thresholding Algorithm",
+   a:"Z. He, Z.-Y. Wang, J. Wen, H. C. So",v:"<i>Journal of Scientific Computing</i>, vol. 101, art. 47, 2024",doi:"10.1007/s10915-024-02660-9",topics:["sparse"]},
+  {y:2024,type:"j",tag:"SP",t:"Projection FxLMS Framework of Active Noise Control Against Impulsive Noise Environments",
+   a:"P. Feng, Z.-Y. Wang, H. C. So",v:"<i>Signal Processing</i>, vol. 225, art. 109624, 2024",doi:"10.1016/j.sigpro.2024.109624",topics:["app"]},
+  {y:2024,type:"c",tag:"ICECET",t:"Robust Matrix Completion via Novel M-Estimator Functions",
+   a:"Z.-Y. Wang, H. C. So",v:"<i>Proc. International Conference on Electrical, Computer and Energy Technologies (ICECET)</i>, Sydney, Australia, 2024",doi:"10.1109/ICECET61485.2024.10698047",topics:["lowrank"]},
+  {y:2024,type:"c",tag:"ICECET",t:"Unified Structure to Generate Sparsity-Inducing Regularizers for Enhanced Low-Rank Matrix Completion",
+   a:"Z.-Y. Wang, H. C. So",v:"<i>Proc. International Conference on Electrical, Computer and Energy Technologies (ICECET)</i>, Sydney, Australia, 2024",doi:"10.1109/ICECET61485.2024.10698010",topics:["lowrank","sparse"]},
+
+  {y:2023,type:"j",tag:"TSP",t:"Robust Low-Rank Matrix Recovery via Hybrid Ordinary-Welsch Function",
+   a:"Z.-Y. Wang, X. P. Li, H. C. So, A. M. Zoubir",v:"<i>IEEE Transactions on Signal Processing</i>, vol. 71, 2023",topics:["lowrank"]},
+  {y:2023,type:"j",tag:"TCSVT",t:"Adaptive Rank-One Matrix Completion Using Sum of Outer Products",
+   a:"Z.-Y. Wang, X. P. Li, H. C. So, A. M. Zoubir",v:"<i>IEEE Transactions on Circuits and Systems for Video Technology</i>, 2023",doi:"10.1109/TCSVT.2023.3250651",topics:["lowrank"]},
+  {y:2023,type:"j",tag:"TCSVT",t:"Robust Matrix Completion Based on Factorization and Truncated-Quadratic Loss Function",
+   a:"Z.-Y. Wang, X. P. Li, H. C. So",v:"<i>IEEE Transactions on Circuits and Systems for Video Technology</i>, vol. 33, no. 4, pp. 1521+, Apr. 2023",doi:"10.1109/TCSVT.2022.3214583",code:"https://github.com/bestzywang",topics:["lowrank"]},
+  {y:2023,type:"j",tag:"TNNLS",t:"Robust Tensor Completion via Capped Frobenius Norm",
+   a:"X. P. Li, Z.-Y. Wang, Z.-L. Shi, H. C. So, N. D. Sidiropoulos",v:"<i>IEEE Transactions on Neural Networks and Learning Systems</i>, 2023",doi:"10.1109/TNNLS.2023.3236415",topics:["lowrank"]},
+  {y:2023,type:"j",tag:"TCOM",t:"Robust and Energy Efficient Sparse-Coded OFDM-DCSK System via Matrix Recovery",
+   a:"Z. Liu, H. C. So, X. P. Li, L. Zhang, Z.-Y. Wang",v:"<i>IEEE Transactions on Communications</i>, vol. 71, no. 8, pp. 4839+, Aug. 2023",doi:"10.1109/TCOMM.2023.3279403",topics:["app","lowrank"]},
+  {y:2023,type:"j",tag:"SP",t:"Robust PCA via Non-Convex Half-Quadratic Regularization",
+   a:"Z.-Y. Wang, X. P. Li, H. C. So, Z. Liu",v:"<i>Signal Processing</i>, vol. 204, art. 108816, 2023",doi:"10.1016/j.sigpro.2022.108816",code:"https://github.com/bestzywang",topics:["lowrank","sparse"]},
+
+  {y:2022,type:"j",tag:"SP",t:"Fast and Robust Rank-One Matrix Completion via Maximum Correntropy Criterion and Half-Quadratic Optimization",
+   a:"Z.-Y. Wang, H. C. So, Z. Liu",v:"<i>Signal Processing</i>, vol. 198, art. 108580, 2022",doi:"10.1016/j.sigpro.2022.108580",topics:["lowrank"]},
+];
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const isFirst = p => p.a.startsWith(ME);
+
+function render(filter){
+  const list = PUBS.filter(p => filter==="all" ? true : filter==="first" ? isFirst(p) : p.topics.includes(filter));
+  const byYear = {};
+  list.forEach(p => (byYear[p.y] ||= []).push(p));
+  const html = Object.keys(byYear).sort((a,b)=>b-a).map(y => {
+    const items = byYear[y].map(p => {
+      const links = [];
+      if (p.doi) links.push(`<a href="https://doi.org/${p.doi}" target="_blank" rel="noopener">DOI</a>`);
+      if (p.code) links.push(`<a href="${p.code}" target="_blank" rel="noopener">Code</a>`);
+      const authors = esc(p.a).replace(ME, `<b>${ME}</b>`);
+      return `<li class="pub">
+        <span class="venue-tag${p.type!=="j"?" conf":""}">${p.tag}</span>
+        <div>
+          <span class="t">${esc(p.t)}${p.badge?`<span class="badge">${p.badge}</span>`:""}</span>
+          <span class="a">${authors}</span>
+          <span class="v">${p.v}</span>
+          ${links.length?`<span class="l">${links.join("")}</span>`:""}
+        </div></li>`;
+    }).join("");
+    return `<div class="year">${y}</div><ol class="pubs">${items}</ol>`;
+  }).join("");
+  document.getElementById("pub-list").innerHTML = html;
+  document.getElementById("empty").hidden = list.length > 0;
+  const j = list.filter(p=>p.type==="j").length, c = list.filter(p=>p.type==="c").length;
+  document.getElementById("count").textContent = `${j} journal · ${c} conference${list.some(p=>p.type==="s")?" · 1 under review":""}`;
+}
+
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true":"false"));
+  render(b.dataset.f);
+}));
+render("all");
+
+// Copy email
+document.getElementById("copy-email").addEventListener("click", () => {
+  const label = document.getElementById("copy-label");
+  const done = () => { label.textContent = "Copied"; setTimeout(()=>label.textContent="Copy", 1600); };
+  try {
+    navigator.clipboard.writeText("zhiyong.wang@zju.edu.cn").then(done, () => selectEmail());
+  } catch(e){ selectEmail(); }
+  function selectEmail(){
+    const r = document.createRange(); r.selectNodeContents(document.querySelector("#copy-email .email"));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); label.textContent = "Selected";
+  }
+});
+
+// Rank-one matrix motif: cell shade = u_i * v_j, some entries missing, a few outliers.
+(function(){
+  const svg = document.getElementById("matrix"), NS = "http://www.w3.org/2000/svg";
+  const n = 10, gap = 4, size = (260 - gap*(n-1)) / n;
+  const u = [0.95,0.55,0.8,0.3,0.7,0.45,1,0.6,0.35,0.85];
+  const v = [0.6,1,0.4,0.85,0.5,0.95,0.3,0.75,0.65,0.45];
+  let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  for (let i=0;i<n;i++) for (let j=0;j<n;j++){
+    const r = rnd(), x = j*(size+gap), y = i*(size+gap);
+    const el = document.createElementNS(NS,"rect");
+    el.setAttribute("x",x); el.setAttribute("y",y); el.setAttribute("width",size); el.setAttribute("height",size); el.setAttribute("rx",3);
+    el.setAttribute("class","cell");
+    if (r < 0.32){
+      el.setAttribute("fill","none"); el.setAttribute("stroke","var(--muted)"); el.setAttribute("stroke-dasharray","3 3"); el.setAttribute("stroke-opacity",".55");
+    } else if (r > 0.95){
+      el.setAttribute("fill","var(--outlier)");
+    } else {
+      el.setAttribute("fill","var(--accent)"); el.setAttribute("fill-opacity", (0.15 + 0.85*u[i]*v[j]).toFixed(2));
+    }
+    svg.appendChild(el);
+  }
+})();
+</script>
+
+</body>
+</html>
