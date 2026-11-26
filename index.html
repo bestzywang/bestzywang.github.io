@@ -135,6 +135,16 @@ ol.pubs{list-style:none; margin:0; padding:0; display:grid; gap:18px}
 .badge{font-family:var(--font-mono); font-size:.7rem; color:var(--outlier); border:1px solid currentColor; border-radius:3px; padding:0 5px; margin-left:6px; vertical-align:2px; font-weight:400}
 .empty{color:var(--muted)}
 
+.openings{background:var(--accent-soft); border-radius:8px; padding:20px 22px; margin-bottom:30px; max-width:72ch}
+.openings h3{color:var(--accent); margin-bottom:8px}
+.openings p{margin:0 0 8px}
+.openings p:last-child{margin:0}
+.group h3{font-family:var(--font-mono); font-size:.78rem; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:22px 0 8px}
+.group h3:first-child{margin-top:0}
+ul.people{list-style:none; margin:0; padding:0; display:grid; gap:6px}
+ul.people li{display:flex; flex-wrap:wrap; gap:2px 14px; align-items:baseline}
+ul.people .nm{font-weight:600}
+ul.people .since{font-size:.9rem; color:var(--muted)}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{padding-block:26px 40px; font-size:.82rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:6px 20px; justify-content:space-between}
 
@@ -160,6 +170,7 @@ footer .wrap{padding-block:26px 40px; font-size:.82rem; color:var(--muted); disp
     <a class="brand" href="#top">Zhi-Yong Wang</a>
     <a class="nl" href="#research">Research</a>
     <a class="nl" href="#publications">Publications</a>
+    <a class="nl" href="#students">Students</a>
     <a class="nl" href="#experience">Education</a>
     <a class="nl" href="#contact">Contact</a>
   </div>
@@ -239,6 +250,28 @@ footer .wrap{padding-block:26px 40px; font-size:.82rem; color:var(--muted); disp
       <p class="empty" id="empty" hidden>No papers match this filter.</p>
     </div>
   </section>
+  <section id="students">
+    <div class="wrap">
+      <h2>Students &amp; Openings</h2>
+      <div class="openings">
+        <h3>Prospective students</h3>
+        <p>I am recruiting Ph.D. and master's students at Ocean College, Zhejiang University. Students with a background in signal processing, optimization, machine learning, applied mathematics or communications are especially welcome.</p>
+        <p>If you are interested, please email me your CV and transcripts at <span class="email">zhiyong.wang@zju.edu.cn</span>.</p>
+      </div>
+      <div class="group">
+        <h3>Ph.D. students</h3>
+        <ul class="people">
+          <li><span class="nm">Jingpu Xu</span><span class="since">Ph.D. student, from September 2026</span></li>
+        </ul>
+        <h3>Master's students</h3>
+        <ul class="people">
+          <li><span class="nm">Hesen Xu</span><span class="since">M.S. student, from September 2026</span></li>
+          <li><span class="nm">Haozhe Dou</span><span class="since">M.S. student, from September 2026</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section id="experience">
     <div class="wrap">
       <h2>Education &amp; Experience</h2>
@@ -272,7 +305,9 @@ const ME = "Z.-Y. Wang";
 // type: j = journal, c = conference, s = submitted
 const PUBS = [
   {y:2026,type:"j",tag:"JSAC",t:"Byzantine-Robust and Communication-Efficient Distributed Learning via Convex Combination and Error Feedback",
-   a:"Z.-Y. Wang, S. Werner, H. N. Sheng, H. C. So, Y. Zhang",v:"<i>IEEE Journal on Selected Areas in Communications</i>, to appear, 2026",topics:["fl"],badge:"Accepted"},
+   a:"Z.-Y. Wang, S. Werner, H. N. Sheng, H. C. So, Y. Zhang",v:"<i>IEEE Journal on Selected Areas in Communications</i>, vol. 44, pp. 6600+, 2026",doi:"10.1109/JSAC.2026.3747913",topics:["fl"]},
+  {y:2026,type:"j",tag:"TWC",t:"A Majorization-Minimization Framework for Activity Detection in Mixed Near-and-Far-Field Random Access",
+   a:"X. Wang, Z.-Y. Wang, S. A. Vorobyov, E. Ollila, G. A. A. Baduge, M. Vaezi",v:"<i>IEEE Transactions on Wireless Communications</i>, vol. 25, pp. 24209+, 2026",doi:"10.1109/TWC.2026.3737269",topics:["app"]},
   {y:2026,type:"j",tag:"TMC",t:"Enhanced Byzantine-Robust Federated Learning via Truncated-Quadratic Loss for Heterogeneous Data",
    a:"Z.-Y. Wang, H. N. Sheng, S. Werner, H. C. So, L. Song, W. Xu",v:"<i>IEEE Transactions on Mobile Computing</i>, 2026, early access",doi:"10.1109/TMC.2026.3737601",topics:["fl"]},
   {y:2026,type:"j",tag:"TPAMI",t:"Multi-Matrix Completion: A Novel Framework for Structurally Missing Elements",
