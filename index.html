@@ -258,7 +258,6 @@ footer .wrap{padding-block:26px 40px; font-size:.82rem; color:var(--muted); disp
     <div class="wrap">
       <div class="pub-head">
         <h2>Selected Publications</h2>
-        <span class="count" id="count"></span>
       </div>
       <div id="pub-list"></div>
     </div>
@@ -376,8 +375,6 @@ function render(filter){
     return `<div class="year">${y}</div><ol class="pubs">${items}</ol>`;
   }).join("");
   document.getElementById("pub-list").innerHTML = html;
-  const j = list.filter(p=>p.type==="j").length, c = list.filter(p=>p.type==="c").length;
-  document.getElementById("count").textContent = `${j} journal · ${c} conference${list.some(p=>p.type==="s")?" · 1 under review":""}`;
 }
 
 render("all");
