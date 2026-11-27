@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column; a profile band with a rank-one matrix motif, then research themes, then a filterable publication record. */
+/* Layout: one reading column; a profile band with a rank-one matrix motif, then research themes, then the publication record. */
 html{color-scheme:light}
 body{margin:0}
 img{max-width:100%}
@@ -105,7 +105,7 @@ h3{font-size:1rem; font-weight:600; margin:0 0 6px}
 .cv dd span{display:block; color:var(--muted); font-size:.92rem}
 
 /* publications */
-.pub-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 20px; margin-bottom:14px}
+.pub-head{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 20px; margin-bottom:26px}
 .pub-head h2{margin:0}
 .count{font-family:var(--font-mono); font-size:.8rem; color:var(--muted)}
 .filters{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px}
@@ -260,16 +260,7 @@ footer .wrap{padding-block:26px 40px; font-size:.82rem; color:var(--muted); disp
         <h2>Selected Publications</h2>
         <span class="count" id="count"></span>
       </div>
-      <div class="filters" role="group" aria-label="Filter publications by topic">
-        <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
-        <button class="chip" type="button" data-f="first" aria-pressed="false">First author</button>
-        <button class="chip" type="button" data-f="lowrank" aria-pressed="false">Low-rank recovery</button>
-        <button class="chip" type="button" data-f="sparse" aria-pressed="false">Sparse recovery</button>
-        <button class="chip" type="button" data-f="fl" aria-pressed="false">Distributed learning</button>
-        <button class="chip" type="button" data-f="app" aria-pressed="false">Radar &amp; communications</button>
-      </div>
       <div id="pub-list"></div>
-      <p class="empty" id="empty" hidden>No papers match this filter.</p>
     </div>
   </section>
   <section id="experience">
@@ -385,15 +376,10 @@ function render(filter){
     return `<div class="year">${y}</div><ol class="pubs">${items}</ol>`;
   }).join("");
   document.getElementById("pub-list").innerHTML = html;
-  document.getElementById("empty").hidden = list.length > 0;
   const j = list.filter(p=>p.type==="j").length, c = list.filter(p=>p.type==="c").length;
   document.getElementById("count").textContent = `${j} journal · ${c} conference${list.some(p=>p.type==="s")?" · 1 under review":""}`;
 }
 
-document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
-  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x===b ? "true":"false"));
-  render(b.dataset.f);
-}));
 render("all");
 
 // Copy email
